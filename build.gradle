@@ -1,17 +1,36 @@
 plugins {
     id 'java'
+    id 'io.qameta.allure' version '2.11.2' // плагин для интеграции Allure с Gradle
 }
 
 group = 'Datasub'
 version = '1.0-SNAPSHOT'
+
+sourceCompatibility = JavaVersion.VERSION_17
+targetCompatibility = JavaVersion.VERSION_17
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
+    // JUnit 5
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    // Selenide (включает selenium-java)
+    implementation 'com.codeborne:selenide:6.19.1'
+
+    // Allure + JUnit5
+    implementation 'io.qameta.allure:allure-junit5:2.27.0'
+    implementation 'io.qameta.allure:allure-selenide:2.27.0'
+
+    compileOnly 'org.projectlombok:lombok:1.18.34'
+    annotationProcessor 'org.projectlombok:lombok:1.18.34'
+    testCompileOnly 'org.projectlombok:lombok:1.18.34'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.34'
+
+    testImplementation 'org.slf4j:slf4j-simple:2.0.13'
 }
 
 test {
